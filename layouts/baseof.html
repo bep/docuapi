@@ -26,19 +26,23 @@
 		<div class="toc-wrapper" :class="{'open': navOpen }">
 			{{ partial "hook_left_sidebar_start.html" . }}
 			{{ partial "hook_left_sidebar_logo.html" . }}
-			{{ if .Site.Params.search }}
-				<div class="search" x-data="searchController">
+			{{ with site.SearchClient }}
+				{{ $client := . }}
+				{{ if not hugo.IsDevelopment }}
+					{{ $client = . | minify | fingerprint }}
+				{{ end }}
+				<div class="search" x-data="searchController('{{ $client.RelPermalink }}')">
 					<input
 						x-model.debounce.100ms="query"
 						type="search"
 						class="search"
 						id="input-search"
-						placeholder="{{ T "search" . }}" />
+						placeholder="{{ T "search" $ }}" />
 					<ul
 						class="search-results visible"
 						x-show="results.length > 0"
 						x-transition.duration.700ms>
-						<template x-for="item in results">
+						<template x-for="item in results" :key="item.id">
 							<li>
 								<a x-text="item.title" :href="`#${item.id}`"></a>
 							</li>

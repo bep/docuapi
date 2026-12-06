@@ -1,5 +1,5 @@
 {{ with resources.Get "js/index.js" }}
-	{{ $params := dict "search_config" site.Params.search_config "is_production" hugo.IsProduction }}
+	{{ $params := dict "is_production" hugo.IsProduction }}
 	{{ $opts := dict
 		"target" "es2018"
 		"params" $params
