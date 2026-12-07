@@ -27,8 +27,7 @@ defaultContentLanguage = "en"
 		path = "github.com/bep/docuapi/v3"
 
 [params]
-	search       = true
-	maxMenuDepth = 3    # (optional) available options are: 1, 2, or 3 (default: 2)
+	maxMenuDepth = 3 # (optional) available options are: 1, 2, or 3 (default: 2)
 
 	# Override the theme's CSS variables (design tokens).
 	# See assets/css/docuapi/vars.css in the theme for the full list.
